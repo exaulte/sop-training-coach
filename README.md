@@ -1,5 +1,7 @@
 # SOP-to-Training Micro-Coach
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-sop--training--coach.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://sop-training-coach.vercel.app)
+
 Turn a workplace Standard Operating Procedure into three practice modules:
 
 1. A scenario quiz with policy-backed explanations
