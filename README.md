@@ -83,7 +83,7 @@ Optional live LLM mode:
 ```bash
 cp .env.example .env.local
 # then set GEMINI_API_KEY or OPENAI_API_KEY in .env.local
-# optional: GEMINI_MODEL (defaults to gemini-2.5-flash)
+# optional: GEMINI_MODEL (defaults to gemini-3.5-flash-lite)
 # optional: OPENAI_MODEL (defaults to gpt-4o-mini)
 npm run dev
 ```
