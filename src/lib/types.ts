@@ -1,5 +1,7 @@
 export type RuntimeMode = "live" | "demo";
 
+export type LlmProvider = "gemini" | "openai" | "demo";
+
 export type Priority = "Critical" | "Standard";
 
 export type QuizQuestion = {

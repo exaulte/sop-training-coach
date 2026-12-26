@@ -1,5 +1,8 @@
-import { getRuntimeMode } from "@/lib/mode";
+import { getLlmProvider, getRuntimeMode } from "@/lib/mode";
 
 export async function GET() {
-  return Response.json({ mode: getRuntimeMode() });
+  return Response.json({
+    mode: getRuntimeMode(),
+    provider: getLlmProvider(),
+  });
 }

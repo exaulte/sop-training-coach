@@ -14,7 +14,7 @@ Training teams often have accurate SOPs that employees never practice. This app 
 
 **SOP text → parse rules → quiz + checklist + roleplay**
 
-If `OPENAI_API_KEY` is set, the API routes call OpenAI. If it is not set, a deterministic parser still extracts headings, rules, and keywords from whatever text the user pastes, and the three built-in samples return richer tailored scenarios.
+If `GEMINI_API_KEY` is set, the API routes call Gemini. If only `OPENAI_API_KEY` is set, they call OpenAI. If both keys are set, Gemini is preferred. If neither key is set, a deterministic parser still extracts headings, rules, and keywords from whatever text the user pastes, and the three built-in samples return richer tailored scenarios.
 
 ## Architecture
 
@@ -22,12 +22,15 @@ If `OPENAI_API_KEY` is set, the API routes call OpenAI. If it is not set, a dete
 flowchart LR
   UI[Next.js UI] --> Generate["POST /api/generate"]
   UI --> Roleplay["POST /api/roleplay"]
-  Generate --> Mode{OPENAI_API_KEY set?}
+  Generate --> Mode{GEMINI_API_KEY or OPENAI_API_KEY set?}
   Roleplay --> Mode
-  Mode -->|Yes| LLM[OpenAI Chat Completions]
+  Mode -->|Gemini| Gemini[Gemini OpenAI-compatible API]
+  Mode -->|OpenAI| LLM[OpenAI Chat Completions]
   Mode -->|No| Fallback[Deterministic SOP parser]
+  Gemini -->|Invalid or failed| Fallback
   LLM -->|Invalid or failed| Fallback
   Fallback --> Pack[Quiz, checklist, roleplay]
+  Gemini --> Pack
   LLM --> Pack
 ```
 
@@ -45,7 +48,7 @@ src/app/layout.tsx                    Root layout, fonts, and page metadata.
 src/app/globals.css                   Light B2B theme tokens and Tailwind import.
 src/app/api/generate/route.ts         Builds a training pack from SOP text.
 src/app/api/roleplay/route.ts         Returns structured coach feedback for one reply.
-src/app/api/mode/route.ts             Reports Live LLM Mode vs Interactive Demo Mode.
+src/app/api/mode/route.ts             Reports Live LLM Mode vs Interactive Demo Mode and the active provider.
 src/components/MicroCoachApp.tsx      Client state: SOP input, generate flow, workspace.
 src/components/Header.tsx             Product title and mode status pill.
 src/components/SopInputPanel.tsx      Sample buttons, textarea, and generate action.
@@ -56,13 +59,13 @@ src/components/ChecklistPanel.tsx     Checkboxes, progress bar, copy-as-Markdown
 src/components/RoleplayPanel.tsx      Chat simulation and structured feedback cards.
 src/lib/types.ts                      Shared TypeScript types.
 src/lib/samples.ts                    Three one-click sample SOPs.
-src/lib/mode.ts                       Detects whether an OpenAI key is configured.
+src/lib/mode.ts                       Detects Gemini, OpenAI, or Interactive Demo Mode.
 src/lib/validate.ts                   Request and LLM-response guards.
 src/lib/fallback/parseSop.ts          Extracts title, headings, rules, steps, keywords.
 src/lib/fallback/generateTraining.ts  Builds a demo training pack from parsed SOP text.
 src/lib/fallback/samplePacks.ts       Tailored quiz, checklist, and roleplay for samples.
 src/lib/fallback/roleplayCoach.ts     Keyword-based coach used in demo mode.
-src/lib/llm/openai.ts                 Minimal OpenAI Chat Completions helper.
+src/lib/llm/openai.ts                 Chat Completions helper for Gemini and OpenAI.
 src/lib/llm/prompts.ts                JSON prompts for generate and roleplay.
 ```
 
@@ -79,11 +82,13 @@ Optional live LLM mode:
 
 ```bash
 cp .env.example .env.local
-# then set OPENAI_API_KEY in .env.local
+# then set GEMINI_API_KEY or OPENAI_API_KEY in .env.local
+# optional: GEMINI_MODEL (defaults to gemini-2.5-flash)
+# optional: OPENAI_MODEL (defaults to gpt-4o-mini)
 npm run dev
 ```
 
-Without a key, the status pill reads **Interactive Demo Mode (set OPENAI_API_KEY for live LLM)** and every feature still works.
+Without a key, the status pill reads **Interactive Demo Mode (set GEMINI_API_KEY or OPENAI_API_KEY for live LLM)** and every feature still works.
 
 ## Production build
 
@@ -97,10 +102,10 @@ npm start
 1. Push this repository to GitHub.
 2. Import the project in Vercel. The framework preset should detect Next.js.
 3. Leave the default build command (`npm run build`) and output settings.
-4. Optional: add `OPENAI_API_KEY` in Project Settings → Environment Variables.
+4. Optional: add `GEMINI_API_KEY` or `OPENAI_API_KEY` in Project Settings → Environment Variables. If both are set, Gemini is used. `GEMINI_MODEL` and `OPENAI_MODEL` are optional overrides.
 5. Deploy. No other configuration is required.
 
-If the key is omitted, the deployed app stays in Interactive Demo Mode so visitors can still generate from a sample, take the quiz, check the list, and send a roleplay reply.
+If the keys are omitted, the deployed app stays in Interactive Demo Mode so visitors can still generate from a sample, take the quiz, check the list, and send a roleplay reply.
 
 ## How to demo it in one minute
 
