@@ -8,8 +8,6 @@ Turn a workplace Standard Operating Procedure into three practice modules:
 2. A checkable quick-reference checklist
 3. An AI roleplay micro-coach
 
-This project is a portfolio app for workplace training workflows. A recruiter can open the deployed URL, click a sample SOP, and try every feature without logging in.
-
 ## Why this exists
 
 Training teams often have accurate SOPs that employees never practice. This app shows a small, explainable pipeline:
@@ -91,28 +89,3 @@ npm run dev
 ```
 
 Without a key, the status pill reads **Interactive Demo Mode (set GEMINI_API_KEY or OPENAI_API_KEY for live LLM)** and every feature still works.
-
-## Production build
-
-```bash
-npm run build
-npm start
-```
-
-## Deploy on Vercel
-
-1. Push this repository to GitHub.
-2. Import the project in Vercel. The framework preset should detect Next.js.
-3. Leave the default build command (`npm run build`) and output settings.
-4. Optional: add `GEMINI_API_KEY` or `OPENAI_API_KEY` in Project Settings → Environment Variables. If both are set, Gemini is used. `GEMINI_MODEL` and `OPENAI_MODEL` are optional overrides.
-5. Deploy. No other configuration is required.
-
-If the keys are omitted, the deployed app stays in Interactive Demo Mode so visitors can still generate from a sample, take the quiz, check the list, and send a roleplay reply.
-
-## How to demo it in one minute
-
-1. Click **Phishing & Security Incident Response**.
-2. Click **Generate training pack** and watch the 3-step workflow.
-3. Answer a quiz question and read the policy explanation.
-4. Check a few checklist items and copy the list as Markdown.
-5. Open the roleplay tab, send a reply, and review the coach feedback.
