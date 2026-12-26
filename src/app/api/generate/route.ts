@@ -51,13 +51,15 @@ export async function POST(request: Request) {
     ]);
 
     if (!isTrainingPack(raw)) {
+      console.error("Live generate returned an invalid training pack");
       return Response.json(fallback);
     }
 
     const pack: TrainingPack = { ...withIds(raw), mode: "live" };
     return Response.json(pack);
-  } catch {
+  } catch (error) {
     // Keep the recruiter demo working even if the live model call fails.
+    console.error("Live generate failed", error);
     return Response.json(fallback);
   }
 }
