@@ -1,8 +1,22 @@
-import type { RuntimeMode } from "@/lib/types";
+import type { LlmProvider, RuntimeMode } from "@/lib/types";
 
-/** Live LLM Mode is used only when an OpenAI key is present on the server. */
+/**
+ * Prefer Gemini when both keys are present, otherwise use whichever live key is set.
+ * Interactive Demo Mode is used only when neither key is configured.
+ */
+export function getLlmProvider(): LlmProvider {
+  if (process.env.GEMINI_API_KEY?.trim()) return "gemini";
+  if (process.env.OPENAI_API_KEY?.trim()) return "openai";
+  return "demo";
+}
+
+/** Live LLM Mode is used when a Gemini or OpenAI key is present on the server. */
 export function getRuntimeMode(): RuntimeMode {
-  return process.env.OPENAI_API_KEY?.trim() ? "live" : "demo";
+  return getLlmProvider() === "demo" ? "demo" : "live";
+}
+
+export function getGeminiModel(): string {
+  return process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
 }
 
 export function getOpenAiModel(): string {

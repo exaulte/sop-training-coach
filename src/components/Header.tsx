@@ -32,7 +32,7 @@ export function Header({ mode }: HeaderProps) {
         >
           {live
             ? "Live LLM Mode"
-            : "Interactive Demo Mode (set OPENAI_API_KEY for live LLM)"}
+            : "Interactive Demo Mode (set GEMINI_API_KEY or OPENAI_API_KEY for live LLM)"}
         </div>
       </div>
     </header>

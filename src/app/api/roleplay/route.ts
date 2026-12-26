@@ -86,13 +86,15 @@ export async function POST(request: Request) {
     ]);
 
     if (!isRoleplayFeedback(raw)) {
+      console.error("Live roleplay returned invalid coach feedback");
       const response: RoleplayResponse = { mode: "demo", feedback: fallback };
       return Response.json(response);
     }
 
     const response: RoleplayResponse = { mode: "live", feedback: raw };
     return Response.json(response);
-  } catch {
+  } catch (error) {
+    console.error("Live roleplay failed", error);
     const response: RoleplayResponse = { mode: "demo", feedback: fallback };
     return Response.json(response);
   }
